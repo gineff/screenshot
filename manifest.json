@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Screenshot Transfer",
+  "version": "1.1.0",
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "clipboardRead",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Сделать скриншот (Ctrl+Shift)",
+    "default_icon": {
+      "48": "icon48.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "*://chat.deepseek.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": ["*://chat.deepseek.com/*"],
+      "js": ["content.js", "html2canvas.min.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["*://chat.deepseek.com/*"],
+      "js": ["deepseek-content-script.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
